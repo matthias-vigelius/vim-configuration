@@ -265,4 +265,21 @@ vim.cmd("au BufReadCmd *.parx call zip#Browse(expand(\"<amatch>\"))")
 -- However, it can be seen from the fileformat (DOS)
 vim.cmd("set list lcs=tab:!·,trail:·")
 
+-- Properly use treesitter with git difftool
+-- https://www.phind.com/search/cmcw0yadp0000206k23v05nbn
+-- Add to init.lua
+local M = {}
 
+M.git_diff_config = function()
+    local bufnr = vim.api.nvim_get_current_buf()
+    local ft = vim.bo[bufnr].filetype
+    
+    if ft == "diff" then
+        require('nvim-treesitter.configs').disable(bufnr)
+    end
+end
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'diff',
+    callback = M.git_diff_config,
+})

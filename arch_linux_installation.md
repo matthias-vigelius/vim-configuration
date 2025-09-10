@@ -8,6 +8,11 @@
 - using gnome tweaks for caps lock
 - boost was compiled using gcc 11
 - using intel oneapi download in home dir
+
+# bluetooth headphones
+- had to install pipewire-pulse
+- using blueman. Then connect using `blueman-manager`
+
 # For i3:
 - install i3 with
   sudo pacman -S i3 xorg-xbacklight dmenu i3status
@@ -337,5 +342,31 @@ reboot
 ```
 
 # some tips
+
+## run a command on every input file
 ls -1r ../../../examples_newParallelization/*par | xargs -n 1 sh -c './setfos-kernel $0 || exit 255' | tee log
 
+## start bash on windows
+```
+"%PROGRAMFILES%\Git\bin\sh.exe"
+export TERM=xterm
+```
+
+## pairing BT headphones
+
+```
+bluetoothctl
+scan on
+pair B0:F0:0C:41:0F:E8 
+```
+
+or whatever mac address is shown for the headphones.
+
+## Display configurations
+use `autorandr`, see [here](https://github.com/phillipberndt/autorandr).
+
+e.g.
+
+```
+autorandr --save work
+```
