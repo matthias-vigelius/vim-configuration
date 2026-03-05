@@ -348,8 +348,13 @@ ls -1r ../../../examples_newParallelization/*par | xargs -n 1 sh -c './setfos-ke
 
 ## start bash on windows
 ```
+net use z: \\10.150.150.40\filestore /user:fluxim_nonadmin
 "%PROGRAMFILES%\Git\bin\sh.exe"
 export TERM=xterm
+```
+
+```
+scp fluxim@10.150.150.44:d:/Backup/testdata/testdata_backup_20260128_0912.7z /tmp/
 ```
 
 ## pairing BT headphones
@@ -369,4 +374,49 @@ e.g.
 
 ```
 autorandr --save work
+```
+
+## Screenshot
+Use 
+
+```
+maim -s blub.png
+```
+
+## Mount from live disk
+
+### home
+Use `iwctl` to connect to wifi.
+
+Use
+
+```
+cryptsetup open --type luks /dev/nvme0n1p5 cryptlvm
+```
+
+Then mount
+
+```
+mkdir rescue
+mount /dev/volume1/root rescue
+mount -t proc proc rescue/proc
+mount -t sysfs sys rescue/sys
+mount --rbind /dev rescue/dev
+mount --rbind sys/firmware/efi/efivars rescue/sys/firmware/efi/evifars
+cp /etc/resolv.conf rescue/etc/resolv.conf
+chroot rescue bin/bash
+```
+
+Then
+
+```
+sudo pacman -S linux
+mkinitcpio -P
+```
+
+## keyring errors
+When pacman complains about invalid key etc. try
+
+```
+sudo pacman -Sy archlinux-keyring && sudo pacman -Syyu
 ```
