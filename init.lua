@@ -123,8 +123,9 @@ local lsp_flags = {
 }
 
 vim.lsp.enable('clangd')
+vim.lsp.enable('ty')
 
-vim.lsp.config('clangd',·
+vim.lsp.config('clangd',
 {
     on_attach = on_attach,
     flags = lsp_flags,
@@ -286,3 +287,5 @@ vim.api.nvim_create_autocmd('FileType', {
     pattern = 'diff',
     callback = M.git_diff_config,
 })
+
+

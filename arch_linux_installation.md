@@ -348,7 +348,7 @@ ls -1r ../../../examples_newParallelization/*par | xargs -n 1 sh -c './setfos-ke
 
 ## start bash on windows
 ```
-net use z: \\10.150.150.40\filestore /user:fluxim_nonadmin
+net use z: \\10.150.150.40\filestore /user:buildserver
 "%PROGRAMFILES%\Git\bin\sh.exe"
 export TERM=xterm
 ```
@@ -386,7 +386,12 @@ maim -s blub.png
 ## Mount from live disk
 
 ### home
-Use `iwctl` to connect to wifi.
+Use `iwctl` to connect to wifi:
+
+```
+station wlan0 connect "..."
+quit
+```
 
 Use
 
@@ -402,9 +407,10 @@ mount /dev/volume1/root rescue
 mount -t proc proc rescue/proc
 mount -t sysfs sys rescue/sys
 mount --rbind /dev rescue/dev
-mount --rbind sys/firmware/efi/efivars rescue/sys/firmware/efi/evifars
+mount --rbind /sys/firmware/efi/efivars rescue/sys/firmware/efi/efivars
+mount /dev/nvme0n1p1 rescue/boot
 cp /etc/resolv.conf rescue/etc/resolv.conf
-chroot rescue bin/bash
+arch-chroot rescue bin/bash
 ```
 
 Then
@@ -420,3 +426,16 @@ When pacman complains about invalid key etc. try
 ```
 sudo pacman -Sy archlinux-keyring && sudo pacman -Syyu
 ```
+
+## Change keyboard layout
+
+```
+setxkbmap de
+```
+
+or 
+
+```
+setxkbmap us
+```
+
