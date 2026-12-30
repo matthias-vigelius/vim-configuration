@@ -13,11 +13,8 @@
 - had to install pipewire-pulse
 - using blueman. Then connect using `blueman-manager`
 
-# For i3:
-- install i3 with
-  sudo pacman -S i3 xorg-xbacklight dmenu i3status
-- sudo localectl --no-convert set-x11-keymap us "" "" caps:swapescape
-  (this is from https://unix.stackexchange.com/questions/616290/how-to-swap-escape-and-caps-lock-for-tty-and-x11)
+# wayland
+We're using wayland and sway.
 
 # In gnome:
 # - using alacritty with inconsolata font (16p) and onehalflight
@@ -437,5 +434,12 @@ or
 
 ```
 setxkbmap us
+```
+
+### ssh identity
+
+```
+eval $(ssh-agent)
+ssh-add ~/.ssh/bitbucket-work
 ```
 

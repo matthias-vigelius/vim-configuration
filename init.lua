@@ -88,6 +88,8 @@ end
 
 vim.cmd(":colorscheme tender")
 
+-- since 0.13 the legacy zip plugin (which can write back into archives) is an optional package
+vim.cmd.packadd('old-zip')
 vim.cmd("au BufReadCmd *.parx call zip#Browse(expand(\"<amatch>\"))")
 
 -- show whitespaces
